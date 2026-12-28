@@ -4,7 +4,7 @@ RentShare is an iOS client built with Swift and SwiftUI. The native client is av
 
 ## Before contributing
 
-This repository is publicly accessible, but no license has been selected yet. Check the current licensing and contribution terms with the maintainer before submitting code or redistributing project files. Do not assume that public visibility grants permission to reuse the source.
+The native client source and documentation are distributed under the [MIT License](LICENSE). Submit only material you are entitled to provide under the project's license, preserve applicable notices, and disclose any third-party material or dependency you introduce. The server and user data are not provided by this repository.
 
 ## Development setup
 
@@ -27,7 +27,7 @@ This repository is publicly accessible, but no license has been selected yet. Ch
 - Discuss a specific, reproducible issue with the maintainer before starting when scope is unclear.
 - Keep each change focused; avoid unrelated refactoring and bulk formatting.
 - Provide test/build results or explain what could not be run. Include sanitized screenshots for UI changes.
-- Open a pull request after contribution terms are confirmed and respond constructively to review.
+- Open a pull request under the project's MIT license and respond constructively to review.
 
 ## Community and security
 
@@ -35,4 +35,4 @@ Be respectful and constructive. Never add signing keys, API tokens, private conf
 
 ## O‘zbekcha qisqa yo‘riqnoma
 
-Xcode orqali simulator buildini tekshiring, bitta aniq vazifani tanlang va har bir o‘zgarishni izohlang. Litsenziya va contribution shartlari aniqlanguncha maintainer bilan kelishing. Haqiqiy foydalanuvchi ma’lumotlari va maxfiy kalitlarni yuklamang.
+Xcode orqali simulator buildini tekshiring, bitta aniq vazifani tanlang va har bir o‘zgarishni izohlang. MIT litsenziyasi shartlariga rioya qiling, faqat tarqatishga huquqingiz bor materiallarni yuboring. Haqiqiy foydalanuvchi ma’lumotlari va maxfiy kalitlarni yuklamang.

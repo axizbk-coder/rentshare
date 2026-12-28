@@ -1,14 +1,21 @@
 # RentShare iOS — GitHub va Codemagic
 
-> **Contributor status:** RentShare's native Swift/SwiftUI client is publicly visible; a repository license has not yet been selected. Before reusing, distributing, or submitting code, confirm permissions with the maintainer. The online backend is not included. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [starter task roadmap](docs/CONTRIBUTOR_TASKS.md).
->
-> **Hissa qo‘shish:** kodning ochiq ko‘rinishi litsenziya berilganini anglatmaydi. Litsenziya tasdiqlanguncha foydalanish va kod yuborish shartlarini maintainer bilan kelishing.
+RentShare is a Swift/SwiftUI iOS client for a rental and sharing service. The native client source is published under the [MIT License](LICENSE). The online backend and user data are not included.
+
+## Contribute / Hissa qo‘shish
+
+- Start with the [contribution guide](CONTRIBUTING.md), [open issues](https://github.com/axizbk-coder/rentshare/issues) and [starter task roadmap](docs/CONTRIBUTOR_TASKS.md).
+- Contributions to documentation, offline tests, accessibility and localization are welcome.
+- Read the [security guidance](SECURITY.md); do not use production data or live-server writes for contribution tests.
+- A working iOS build and runtime testing should be verified on macOS/Xcode. See the existing build instructions below.
+
+O‘zbekcha: RentShare iOS mijoz dasturi MIT litsenziyasi ostida tarqatiladi. Hissa qo‘shish uchun yuqoridagi vazifalardan birini tanlang, taklifingizni Issue orqali muhokama qiling va tekshiruv natijalari bilan Pull Request yuboring.
 
 Bu paket mavjud RentShare Swift/SwiftUI ilovasining Xcode manbasi. Server va foydalanuvchi ma’lumotlari ko‘chirilmaydi; ilova mavjud onlayn backend bilan ishlaydi. Xcode loyihasi: `RentShare.xcodeproj`, umumiy scheme: `RentShare`, versiya: 1.12, boshlang‘ich build: 14, Bundle ID: `uz.rentshare.ios`.
 
 ## Birinchi build
 
-1. ZIP’ni oching. GitHub’da **private** repository yarating. ZIP faylining o‘zini emas, uning ichidagi fayllarni yuklang: `codemagic.yaml`, `RentShare.xcodeproj`, `RentShare`, `ci`, `.gitignore`, shu README. `codemagic.yaml` repository ildizida bo‘lsin.
+1. Ushbu repozitoriyani `git clone https://github.com/axizbk-coder/rentshare.git` orqali yuklab oling yoki GitHub'dan ZIP yuklang. `RentShare.xcodeproj`, `RentShare`, `ci` va `codemagic.yaml` mavjudligini tekshiring. Alohida build paketidan foydalansangiz, ZIP faylining o‘zini emas, ichidagi fayllarni yuklang; maxfiy materiallar aralashgan nusxani ommaga ochmang. `codemagic.yaml` repository ildizida bo‘lsin.
 2. Codemagic hisobiga kiring va aynan shu repository’ga ruxsat bering. Add application orqali uni tanlang, konfiguratsiya sifatida repository’dagi YAML’dan foydalaning.
 3. Avval **RentShare - unsigned iOS validation** workflow’ni qo‘lda ishga tushiring. Apple imzolash kalitlari bu bosqichga kerak emas. Natija simulator uchun `.app` ZIP va build loglari bo‘ladi; uni jismoniy iPhone’ga o‘rnatib bo‘lmaydi.
 4. Xato bo‘lsa, birinchi build xatosi va logini tekshiring. Muvaffaqiyatli cloud build hali bajarilmagan; lokal paket tekshiruvi macOS build o‘rnini bosmaydi.

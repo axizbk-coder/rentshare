@@ -1,6 +1,6 @@
 # Starter task roadmap
 
-These are concrete candidate tasks reviewed against the current source. They are not assigned to anyone and do not represent completed work. Confirm licensing and contribution terms before opening external code contributions.
+These are concrete candidate tasks reviewed against the current source. They are not assigned to anyone and do not represent completed work. Contributions are welcome under the MIT License. Prefer tasks that can be verified offline; do not use the live backend or real accounts for tests.
 
 ## 1. Improve accessibility of the navigation tabs
 
@@ -32,7 +32,7 @@ These are concrete candidate tasks reviewed against the current source. They are
 
 ## Maintainer readiness
 
-- Confirm rights to license the client, assets and third-party material; select a project license.
+- Preserve the MIT license and applicable third-party notices; verify rights for newly introduced material.
 - Establish a safe test mode that does not write to the live backend.
 - Review PRs for meaningful improvements, test evidence and privacy. Merge only changes that pass review.
 - Track unique external contributors with merged PRs, not stars, self-PRs, or artificial activity.
