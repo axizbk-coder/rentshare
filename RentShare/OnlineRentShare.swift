@@ -364,7 +364,14 @@ struct OnlineWebView: UIViewRepresentable {
                         guard let self=self else { return };self.authentication=nil
                         guard let callback=callback,error==nil,URLComponents(url:callback,resolvingAgainstBaseURL:false)?.queryItems?.first(where:{$0.name=="id"})?.value==loginId else { return }
                         Task { @MainActor in
-                            do { let result=try await self.api("auth/native/poll",["id":loginId,"verifier":verifier,"label":"iPhone"]);guard let key=result["key"] as? String,DeviceAccess.save(key) else { throw URLError(.userAuthenticationRequired) };self.configure(self.webView!.configuration.userContentController);self.webView?.reload() }
+                            do {
+                                let result = try await self.api("auth/native/poll", ["id": loginId, "verifier": verifier, "label": "iPhone"])
+                                guard let key = result["key"] as? String, DeviceAccess.save(key) else { throw URLError(.userAuthenticationRequired) }
+                                if let view = self.webView {
+                                    self.configure(view.configuration.userContentController)
+                                    view.reload()
+                                }
+                            }
                             catch { self.failed.wrappedValue=true }
                         }
                     }
