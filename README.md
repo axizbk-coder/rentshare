@@ -4,7 +4,8 @@ RentShare is a Swift/SwiftUI iOS client for a rental and sharing service. The na
 
 ## Contribute / Hissa qo‘shish
 
-- Start with the [contribution guide](CONTRIBUTING.md), [open issues](https://github.com/axizbk-coder/rentshare/issues) and [starter task roadmap](docs/CONTRIBUTOR_TASKS.md).
+- **New contributors:** [start here and choose a first task](https://github.com/axizbk-coder/rentshare/issues/8).
+- Read the [contribution guide](CONTRIBUTING.md), [open issues](https://github.com/axizbk-coder/rentshare/issues) and [starter task roadmap](docs/CONTRIBUTOR_TASKS.md).
 - Contributions to documentation, offline tests, accessibility and localization are welcome.
 - Read the [security guidance](SECURITY.md); do not use production data or live-server writes for contribution tests.
 - A working iOS build and runtime testing should be verified on macOS/Xcode. See the existing build instructions below.
