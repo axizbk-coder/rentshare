@@ -1,5 +1,9 @@
 # RentShare iOS — GitHub va Codemagic
 
+> **Contributor status:** RentShare's native Swift/SwiftUI client is publicly visible; a repository license has not yet been selected. Before reusing, distributing, or submitting code, confirm permissions with the maintainer. The online backend is not included. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [starter task roadmap](docs/CONTRIBUTOR_TASKS.md).
+>
+> **Hissa qo‘shish:** kodning ochiq ko‘rinishi litsenziya berilganini anglatmaydi. Litsenziya tasdiqlanguncha foydalanish va kod yuborish shartlarini maintainer bilan kelishing.
+
 Bu paket mavjud RentShare Swift/SwiftUI ilovasining Xcode manbasi. Server va foydalanuvchi ma’lumotlari ko‘chirilmaydi; ilova mavjud onlayn backend bilan ishlaydi. Xcode loyihasi: `RentShare.xcodeproj`, umumiy scheme: `RentShare`, versiya: 1.12, boshlang‘ich build: 14, Bundle ID: `uz.rentshare.ios`.
 
 ## Birinchi build
