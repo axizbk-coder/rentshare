@@ -12,3 +12,5 @@ xcuserdata/
 .env
 .env.*
 __pycache__/
+.build/
+.swiftpm/
