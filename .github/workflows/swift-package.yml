@@ -1,0 +1,31 @@
+name: Swift package tests
+
+on:
+  pull_request:
+    paths:
+      - 'Package.swift'
+      - 'Packages/**'
+      - '.github/workflows/swift-package.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Package.swift'
+      - 'Packages/**'
+      - '.github/workflows/swift-package.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Swift version
+        run: swift --version
+      - name: Run unit tests
+        run: swift test --parallel
