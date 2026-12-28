@@ -2,6 +2,10 @@
 
 RentShare is a Swift/SwiftUI iOS client for a rental and sharing service. The native client source is published under the [MIT License](LICENSE). The online backend and user data are not included.
 
+## Reusable Swift libraries
+
+[RentShareKits](Packages/README.md) provides three independent Swift Package library products for booking availability, exact integer-unit pricing, and Uzbek/Russian/English localization. They are offline, have no external package dependencies, and do not change the native client. Run `swift test` at the repository root to verify the libraries.
+
 ## Contribute / Hissa qo‘shish
 
 - **New contributors:** [start here and choose a first task](https://github.com/axizbk-coder/rentshare/issues/8).
