@@ -90,3 +90,46 @@ public enum CSVParser {
         return records
     }
 }
+
+public enum CSVWriteError: Error, Equatable, Sendable {
+    /// CSV has no representation for a record containing zero fields.
+    case emptyRecord(index: Int)
+}
+
+public enum CSVLineEnding: String, Sendable {
+    case crlf = "\r\n"
+    case lf = "\n"
+    case cr = "\r"
+}
+
+/// Encodes records with standard quote escaping. Empty records are rejected
+/// rather than silently changing their shape during parsing.
+public enum CSVWriter {
+    public static func encode(
+        _ records: [[String]],
+        lineEnding: CSVLineEnding = .crlf,
+        trailingLineEnding: Bool = false
+    ) throws -> String {
+        var lines: [String] = []
+        lines.reserveCapacity(records.count)
+        for (index, record) in records.enumerated() {
+            guard !record.isEmpty else {
+                throw CSVWriteError.emptyRecord(index: index)
+            }
+            let fields = record.map { field -> String in
+                let shouldQuote = field.isEmpty
+                    || field.unicodeScalars.first?.value == 0xFEFF
+                    || field.unicodeScalars.contains { scalar in
+                        scalar.value == 34 || scalar.value == 44
+                            || scalar.value == 10 || scalar.value == 13
+                    }
+                guard shouldQuote else { return field }
+                return "\"" + field.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+            }
+            lines.append(fields.joined(separator: ","))
+        }
+        guard !lines.isEmpty else { return "" }
+        let separator = lineEnding.rawValue
+        return lines.joined(separator: separator) + (trailingLineEnding ? separator : "")
+    }
+}
