@@ -1,0 +1,39 @@
+name: Verify standalone Swift kits
+
+on:
+  push:
+    branches: [staging/standalone-swift-kits]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: SwiftCSVKit
+            os: ubuntu-24.04
+          - package: SwiftFormKit
+            os: ubuntu-24.04
+          - package: SwiftDateKit
+            os: ubuntu-24.04
+          - package: SwiftQRCodeKit
+            os: ubuntu-24.04
+          - package: SwiftRetryKit
+            os: ubuntu-24.04
+          - package: SwiftQRCodeKit
+            os: macos-15
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: StandaloneKits/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: swift test --parallel
